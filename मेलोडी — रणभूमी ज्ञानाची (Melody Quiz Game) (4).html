@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>मेलोडी (Melody) — रणभूमी ज्ञानाची | Create by- Shivaji Deshmukh</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
+      background: radial-gradient(circle at 50% 15%, #26146c 0%, #0d082d 55%, #050312 100%);
+      color: #ffffff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .melody-container {
+      background: linear-gradient(160deg, rgba(24, 14, 84, 0.94) 0%, rgba(11, 7, 42, 0.96) 100%);
+      border: 2px solid rgba(245, 185, 66, 0.55);
+      box-shadow: 0 0 30px rgba(245, 185, 66, 0.16), inset 0 0 20px rgba(99, 102, 241, 0.22);
+    }
+
+    .kbc-box {
+      position: relative;
+      background: linear-gradient(180deg, #1b1054 0%, #0d0730 50%, #180e4a 100%);
+      border: 2px solid #d49b2a;
+      box-shadow: 0 0 15px rgba(212, 155, 42, 0.35), inset 0 0 12px rgba(99, 102, 241, 0.35);
+      clip-path: polygon(22px 0%, calc(100% - 22px) 0%, 100% 50%, calc(100% - 22px) 100%, 22px 100%, 0% 50%);
+      transition: all 0.25s ease;
+    }
+
+    .kbc-box:hover:not(:disabled) {
+      background: linear-gradient(180deg, #2d1b85 0%, #180e52 50%, #2d1b85 100%);
+      border-color: #ffe07d;
+      box-shadow: 0 0 22px rgba(255, 224, 125, 0.75);
+      transform: scale(1.01);
+    }
+
+    .kbc-box.locked {
+      background: linear-gradient(180deg, #f59e0b 0%, #b45309 50%, #d97706 100%) !important;
+      border-color: #fff3b0 !important;
+      color: #050312 !important;
+      box-shadow: 0 0 28px rgba(245, 158, 11, 0.95) !important;
+    }
+
+    .kbc-box.correct {
+      background: linear-gradient(180deg, #22c55e 0%, #15803d 50%, #16a34a 100%) !important;
+      border-color: #bbf7d0 !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 32px rgba(34, 197, 94, 0.95) !important;
+      animation: pulseWin 0.7s ease-in-out 2;
+    }
+
+    .kbc-box.wrong {
+      background: linear-gradient(180deg, #ef4444 0%, #991b1b 50%, #dc2626 100%) !important;
+      border-color: #fecaca !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 28px rgba(239, 68, 68, 0.9) !important;
+    }
+
+    .kbc-box:disabled {
+      cursor: not-allowed;
+      opacity: 0.75;
+    }
+
+    .kbc-box.eliminated {
+      opacity: 0.2 !important;
+      pointer-events: none;
+    }
+
+    @keyframes pulseWin {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    .gold-text {
+      background: linear-gradient(to bottom, #fff3b0 0%, #f5b942 55%, #b87a14 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .lifeline-btn {
+      background: radial-gradient(circle at 30% 30%, #2c1c7a, #0e0836);
+      border: 2px solid #f5b942;
+      box-shadow: 0 0 12px rgba(245, 185, 66, 0.4);
+      transition: all 0.25s ease;
+    }
+
+    .lifeline-btn:hover:not(:disabled) {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 0 20px rgba(255, 224, 125, 0.85);
+      border-color: #fff3b0;
+    }
+
+    .lifeline-btn:disabled {
+      opacity: 0.35;
+      filter: grayscale(100%);
+      cursor: not-allowed;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #090624; }
+    ::-webkit-scrollbar-thumb { background: #d49b2a; border-radius: 9999px; }
+  </style>
+</head>
+<body class="selection:bg-amber-400 selection:text-slate-950 flex flex-col min-h-screen">
+
+  <!-- TOP HEADER -->
+  <header class="relative z-20 border-b border-amber-500/35 bg-[#090622]/95 backdrop-blur-md sticky top-0">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Brand + Prominent Creator Credit -->
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="goHome()">
+        <div class="w-11 h-11 rounded-full bg-gradient-to-br from-amber-300 via-amber-500 to-amber-700 p-0.5 shadow-lg shadow-amber-500/30 flex items-center justify-center shrink-0">
+          <div class="w-full h-full rounded-full bg-[#120b3d] flex items-center justify-center font-black text-amber-300 text-xs">
+            Melody
+          </div>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-sm sm:text-xl font-black gold-text tracking-wide leading-tight">
+              मेलोडी (Melody) — रणभूमी ज्ञानाची
+            </h1>
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[11px] sm:text-xs font-black shadow">
+              Create by- Shivaji Deshmukh
+            </span>
+          </div>
+          <p class="text-[11px] text-amber-200/80">
+            62 Sets • 16 Questions • ₹7 Crore • MPSC / UPSC / Police / तलाठी
+          </p>
+        </div>
+      </div>
+
+      <!-- Views & Players Counters -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="flex items-center gap-1.5 bg-indigo-950/90 border border-sky-400/50 px-3 py-1.5 rounded-full">
+          <span class="text-xs">👁️</span>
+          <span class="text-[11px] text-sky-200 font-semibold">Views:</span>
+          <span id="global-views-count" class="text-xs sm:text-sm font-black text-sky-300 tabular-nums">18,450</span>
+        </div>
+
+        <div class="flex items-center gap-1.5 bg-indigo-950/90 border border-amber-400/50 px-3 py-1.5 rounded-full">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+          </span>
+          <span class="text-[11px] text-amber-100 font-semibold">Players:</span>
+          <span id="global-players-count" class="text-xs sm:text-sm font-black text-amber-300 tabular-nums">14,820</span>
+        </div>
+      </div>
+
+      <!-- Language Switcher, SFX, Longer Music, Voice Narration & Admin -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <div class="flex rounded-full bg-[#130c45] p-0.5 border border-amber-500/40" role="group" aria-label="Language Switcher">
+          <button onclick="setLanguage('en')" id="lang-en" class="px-2.5 py-1 rounded-full text-xs font-bold transition bg-amber-500 text-slate-950">EN</button>
+          <button onclick="setLanguage('hi')" id="lang-hi" class="px-2.5 py-1 rounded-full text-xs font-bold transition text-amber-100 hover:text-white">हिंदी</button>
+          <button onclick="setLanguage('mr')" id="lang-mr" class="px-2.5 py-1 rounded-full text-xs font-bold transition text-amber-100 hover:text-white">मराठी</button>
+        </div>
+
+        <button onclick="toggleSfx()" id="sfx-btn" title="Sound Effects On/Off" class="p-2 rounded-full bg-[#170f52] border border-amber-500/40 text-amber-300 hover:bg-amber-500/20 transition text-xs font-bold">
+          <span id="sfx-icon">🔊</span>
+        </button>
+
+        <button onclick="toggleMusic()" id="music-btn" title="Extended Background Music On/Off" class="px-2.5 py-1.5 rounded-full bg-[#170f52] border border-amber-500/40 text-amber-200 hover:bg-amber-500/20 transition text-xs font-bold flex items-center gap-1">
+          <span id="music-icon">🎵</span>
+          <span class="hidden sm:inline">Music</span>
+        </button>
+
+        <button onclick="toggleVoice()" id="voice-btn" title="Host Voice Readout On/Off" class="px-2.5 py-1.5 rounded-full bg-[#170f52] border border-amber-500/40 text-amber-200 hover:bg-amber-500/20 transition text-xs font-bold flex items-center gap-1">
+          <span id="voice-icon">🎙️</span>
+          <span class="hidden sm:inline">Voice</span>
+        </button>
+
+        <button onclick="openModal('admin-modal')" class="px-2.5 py-1.5 rounded-full bg-indigo-600/30 border border-indigo-400/50 text-indigo-100 text-xs font-semibold hover:bg-indigo-600/50 transition">
+          ⚙️ <span class="hidden sm:inline">Sets & UPI</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="relative z-10 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 flex-1 space-y-6">
+
+    <!-- ==================== LOBBY VIEW (STACKED EN/HI RULES + 62 SETS) ==================== -->
+    <section id="lobby-view" class="space-y-6">
+
+      <!-- PRE-GAME ENTRY & STACKED ENGLISH + HINDI RULES CONTAINER -->
+      <div class="melody-container rounded-3xl p-5 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-4 border-b border-amber-400/30 pb-4">
+          <div class="space-y-1">
+            <div class="inline-block px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-xs sm:text-sm font-black">
+              Create by- Shivaji Deshmukh
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-black gold-text leading-snug">
+              मेलोडी (Melody) — रणभूमी ज्ञानाची
+            </h2>
+            <p class="text-xs sm:text-sm text-amber-100/90 font-semibold">
+              Welcome / स्वागत है / स्वागत आहे — Choose your language above and start playing in English, हिंदी, or मराठी.
+            </p>
+          </div>
+
+          <!-- Competitive Exam Tracks -->
+          <div class="bg-[#090624]/90 border border-amber-400/50 rounded-2xl p-3.5 max-w-md w-full">
+            <div class="text-xs font-extrabold text-amber-300 uppercase tracking-wider mb-2">
+              🎯 स्पर्धा परीक्षा • Competitive Exam Tracks
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-xs font-extrabold">
+              <div class="px-2.5 py-1.5 rounded-xl bg-indigo-900/60 border border-amber-400/30 text-white">🏛️ MPSC</div>
+              <div class="px-2.5 py-1.5 rounded-xl bg-indigo-900/60 border border-amber-400/30 text-white">🌐 UPSC</div>
+              <div class="px-2.5 py-1.5 rounded-xl bg-indigo-900/60 border border-amber-400/30 text-white">🛡️ Police (पोलीस)</div>
+              <div class="px-2.5 py-1.5 rounded-xl bg-indigo-900/60 border border-amber-400/30 text-white">🌾 तलाठी (Talathi)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MANDATORY VIRTUAL MONEY STATEMENT -->
+        <div class="rounded-2xl bg-gradient-to-r from-amber-500/20 via-amber-400/15 to-amber-500/20 border-2 border-amber-300 p-4 text-center shadow-lg">
+          <p class="text-sm sm:text-xl font-black text-amber-200 tracking-wide">
+            यांमधील पैसे हे काल्पनिक स्वरूपाचे आहेत. तुमचे ज्ञान हीच खरी संपती आहे.
+          </p>
+        </div>
+
+        <!-- STACKED RULES: 1. ENGLISH RULES FIRST -->
+        <div class="rounded-2xl bg-[#090624]/85 border border-amber-400/40 p-4 sm:p-5 space-y-2">
+          <h3 class="text-sm sm:text-base font-black text-amber-300 uppercase tracking-wider">
+            📜 RULES & REGULATIONS (ENGLISH)
+          </h3>
+          <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-indigo-100 leading-relaxed">
+            <li><strong>16 Questions & Progression:</strong> Early questions start accessible/easier and progress to harder, rarer general knowledge and competitive exam questions up to ₹7 Crore.</li>
+            <li><strong>2X Double Prize Before Options:</strong> Answer correctly BEFORE options are revealed to <strong>DOUBLE (2X)</strong> that question’s prize value.</li>
+            <li><strong>3-Mistake Rule & 30% Deduction:</strong> <strong>1st mistake:</strong> Game continues. <strong>2nd mistake:</strong> Game continues, but <strong>30%</strong> is deducted from your banked amount. <strong>3rd mistake:</strong> Player is <strong>Out</strong>.</li>
+            <li><strong>Timers & High-Stakes Rule:</strong> Questions above 10 (Q11–Q14) have a <strong>60-second</strong> timer; <strong>₹1 Crore</strong> and <strong>₹7 Crore</strong> have a <strong>2-minute (120s)</strong> timer and <strong>NO lifelines</strong> allowed.</li>
+            <li><strong>Sets & Access:</strong> Sets <strong>1–5 are FREE</strong>; Sets <strong>6–62 are ₹1 paid</strong> (UPI: <code class="text-amber-300">sdeshmukh1965@oksbi</code>).</li>
+          </ul>
+        </div>
+
+        <!-- STACKED RULES: 2. HINDI RULES DIRECTLY BELOW ENGLISH -->
+        <div class="rounded-2xl bg-[#090624]/85 border border-amber-400/40 p-4 sm:p-5 space-y-2">
+          <h3 class="text-sm sm:text-base font-black text-amber-300 tracking-wider">
+            📜 नियम व शर्तें (हिन्दी)
+          </h3>
+          <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-indigo-100 leading-relaxed">
+            <li><strong>१६ प्रश्न व क्रमवार स्तर:</strong> शुरुआती प्रश्न सरल रखे गए हैं और आगे कठिन तथा दुर्लभ प्रश्न आते हैं (₹१,००० से ₹७ करोड़ तक)।</li>
+            <li><strong>विकल्प आने से पहले 2X पुरस्कार:</strong> विकल्प दिखने से पहले सही उत्तर देने पर उस प्रश्न की राशि <strong>दोगुनी (2X)</strong> हो जाती है।</li>
+            <li><strong>३ गलतियों का नियम व ३०% कटौती:</strong> <strong>१ली गलती:</strong> खेल जारी। <strong>२री गलती:</strong> खेल जारी, लेकिन संचित राशि से <strong>३०% कटौती</strong>। <strong>३री गलती:</strong> खिलाड़ी <strong>Out</strong>।</li>
+            <li><strong>समय सीमा व लाइफलाइन नियम:</strong> १० प्रश्नों के ऊपर (Q11–Q14) <strong>६० सेकंड</strong> का टाइमर; <strong>₹१ करोड़</strong> और <strong>₹७ करोड़</strong> के लिए <strong>२ मिनट (१२० सेकंड)</strong> का टाइमर और <strong>कोई लाइफलाइन नहीं</strong>।</li>
+            <li><strong>सेट नियम:</strong> सेट <strong>१ से ५ मुफ़्त</strong> हैं; सेट <strong>६ से ६२ ₹१ पेड</strong> हैं (UPI: <code class="text-amber-300">sdeshmukh1965@oksbi</code>)।</li>
+          </ul>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <button onclick="startSet(1)" class="px-6 py-3 rounded-full bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 text-slate-950 font-black text-sm sm:text-base shadow-lg hover:scale-105 transition">
+            ▶️ Start Set 1 / सेट १ शुरू करें / संच १ खेळा (FREE)
+          </button>
+          <span class="text-xs font-extrabold text-amber-300">
+            Create by- Shivaji Deshmukh
+          </span>
+        </div>
+      </div>
+
+      <!-- 62 SETS FILTER BAR -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-[#100a38]/90 border border-amber-500/30 rounded-2xl p-3.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="filterSets('all')" id="filter-all" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 transition">
+            All 62 Sets (सर्व ६२ संच)
+          </button>
+          <button onclick="filterSets('free')" id="filter-free" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-600/25 text-emerald-200 border border-emerald-500/40 hover:bg-emerald-600/40 transition">
+            FREE Sets (1 - 5)
+          </button>
+          <button onclick="filterSets('paid')" id="filter-paid" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500/15 text-amber-200 border border-amber-500/40 hover:bg-amber-500/30 transition">
+            ₹1 Paid Sets (6 - 62)
+          </button>
+        </div>
+        <div class="text-xs text-amber-200/90 font-semibold">
+          Unlocked: <span id="unlocked-count-badge" class="text-amber-300 font-extrabold">5 / 62</span>
+        </div>
+      </div>
+
+      <!-- 62 SETS GRID -->
+      <div id="sets-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4"></div>
+    </section>
+
+    <!-- ==================== ACTIVE GAME ARENA ==================== -->
+    <section id="game-view" class="hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+        <!-- LEFT MAIN STAGE -->
+        <div class="lg:col-span-8 space-y-4">
+
+          <!-- Top Status & Timer & Lifelines -->
+          <div class="melody-container rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="goHome()" class="px-3 py-1.5 rounded-xl bg-rose-600/25 border border-rose-400/50 text-rose-200 text-xs font-bold hover:bg-rose-600/40 transition">
+                ← Exit / बाहेर
+              </button>
+              <span id="active-set-badge" class="px-3 py-1 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-extrabold">
+                Set #1 • Q 1/16
+              </span>
+              <span id="mistakes-badge" class="px-3 py-1 rounded-xl bg-rose-950/80 border border-rose-400/40 text-rose-200 text-xs font-extrabold">
+                Mistakes / चुका: 0 / 3
+              </span>
+            </div>
+
+            <!-- Countdown Timer -->
+            <div class="flex items-center justify-center">
+              <div id="timer-ring" class="w-16 h-16 rounded-full border-4 border-amber-400 bg-[#090624] flex flex-col items-center justify-center shadow-lg">
+                <span id="timer-display" class="text-lg font-black text-amber-300 tabular-nums">45</span>
+                <span class="text-[9px] uppercase tracking-wider text-amber-200/70">SEC</span>
+              </div>
+            </div>
+
+            <!-- 3 LIFELINES -->
+            <div class="flex items-center gap-2">
+              <button onclick="useLifeline('5050')" id="ll-5050" class="lifeline-btn px-3 py-2 rounded-full flex flex-col items-center justify-center min-w-[64px]">
+                <span class="text-xs sm:text-sm font-black text-amber-300">50:50</span>
+                <span class="text-[9px] text-indigo-100">50:50</span>
+              </button>
+
+              <button onclick="useLifeline('poll')" id="ll-poll" class="lifeline-btn px-3 py-2 rounded-full flex flex-col items-center justify-center min-w-[68px]">
+                <span class="text-xs sm:text-sm">📊</span>
+                <span class="text-[9px] text-indigo-100 font-semibold">Audience Poll</span>
+              </button>
+
+              <button onclick="useLifeline('hint')" id="ll-hint" class="lifeline-btn px-3 py-2 rounded-full flex flex-col items-center justify-center min-w-[68px]">
+                <span class="text-xs sm:text-sm">💡</span>
+                <span class="text-[9px] text-indigo-100 font-semibold">संकेत सूचक</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- NO LIFELINE BANNER ON ₹1 CRORE & ₹7 CRORE -->
+          <div id="no-lifeline-banner" class="hidden rounded-xl bg-rose-950/90 border border-rose-400/60 px-4 py-2 text-center text-xs sm:text-sm font-extrabold text-rose-200">
+            🚫 ₹1 Crore (₹१ कोटी) आणि ₹7 Crore (₹७ कोटी) प्रश्नांवर कोणतीही लाईफलाईन उपलब्ध नाही! (2 Mins Timer)
+          </div>
+
+          <!-- PRIZE & BANKED BALANCE BAR -->
+          <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-2xl bg-[#0e0836]/95 border border-amber-500/35 text-xs sm:text-sm font-bold">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-amber-200/80">Question Value / प्रश्न रक्कम:</span>
+              <span id="current-prize-label" class="text-white font-black">₹ 1,000</span>
+              <span id="double-badge" class="hidden px-2 py-0.5 rounded-full bg-emerald-500 text-slate-950 text-[10px] font-black">2X DOUBLE!</span>
+              <button onclick="speakCurrentQuestionAndPrize()" class="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/50 text-amber-200 text-xs font-bold hover:bg-amber-500/35 transition">
+                🎙️ Read / वाचा
+              </button>
+            </div>
+            <div>
+              <span class="text-emerald-200/80">Banked / संचित:</span>
+              <span id="banked-amount-label" class="text-emerald-300 font-black ml-1">₹ 0</span>
+            </div>
+          </div>
+
+          <!-- QUESTION BOX -->
+          <div class="kbc-box px-7 sm:px-12 py-6 sm:py-8 text-center min-h-[125px] flex items-center justify-center">
+            <p id="question-text" class="text-base sm:text-xl md:text-2xl font-bold leading-relaxed text-white">
+              Loading question...
+            </p>
+          </div>
+
+          <!-- PRE-OPTIONS 2X DOUBLE ANSWER BOX -->
+          <div id="pre-option-panel" class="rounded-2xl bg-gradient-to-r from-emerald-950/90 via-indigo-950/90 to-emerald-950/90 border-2 border-emerald-400/60 p-4 space-y-2.5 shadow-lg">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs sm:text-sm font-extrabold text-emerald-300">
+                ⚡ Answer BEFORE options appear to DOUBLE (2X) the prize! / पर्याय येण्यापूर्वी उत्तर द्या व रक्कम दुप्पट करा!
+              </span>
+              <button onclick="revealOptionsNow()" class="px-3.5 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400 text-amber-200 text-xs font-extrabold hover:bg-amber-500/35 transition">
+                👁️ Show Options / पर्याय दाखवा
+              </button>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="text" id="pre-option-input" placeholder="Type your answer here for 2X prize..." class="flex-1 px-4 py-2.5 rounded-xl bg-[#07041c] border border-emerald-400/50 text-white text-sm focus:outline-none focus:border-emerald-300" />
+              <button onclick="submitPreOptionAnswer()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-green-500 text-slate-950 font-black text-xs sm:text-sm shadow-md hover:scale-[1.02] transition">
+                ⚡ Submit 2X
+              </button>
+            </div>
+            <p id="pre-option-feedback" class="text-xs text-rose-300 font-semibold hidden"></p>
+          </div>
+
+          <!-- OPTIONS GRID (A, B, C, D) -->
+          <div id="options-grid" class="hidden grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 pt-1">
+            <button onclick="selectOption(0)" id="opt-btn-0" class="kbc-box px-7 py-3.5 sm:py-4 text-left flex items-center gap-3">
+              <span class="font-extrabold text-amber-400 text-base sm:text-lg shrink-0">A:</span>
+              <span id="opt-text-0" class="text-sm sm:text-base font-semibold">Option A</span>
+            </button>
+
+            <button onclick="selectOption(1)" id="opt-btn-1" class="kbc-box px-7 py-3.5 sm:py-4 text-left flex items-center gap-3">
+              <span class="font-extrabold text-amber-400 text-base sm:text-lg shrink-0">B:</span>
+              <span id="opt-text-1" class="text-sm sm:text-base font-semibold">Option B</span>
+            </button>
+
+            <button onclick="selectOption(2)" id="opt-btn-2" class="kbc-box px-7 py-3.5 sm:py-4 text-left flex items-center gap-3">
+              <span class="font-extrabold text-amber-400 text-base sm:text-lg shrink-0">C:</span>
+              <span id="opt-text-2" class="text-sm sm:text-base font-semibold">Option C</span>
+            </button>
+
+            <button onclick="selectOption(3)" id="opt-btn-3" class="kbc-box px-7 py-3.5 sm:py-4 text-left flex items-center gap-3">
+              <span class="font-extrabold text-amber-400 text-base sm:text-lg shrink-0">D:</span>
+              <span id="opt-text-3" class="text-sm sm:text-base font-semibold">Option D</span>
+            </button>
+          </div>
+
+          <!-- ACTION BUTTONS -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <button onclick="quitWithMoney()" class="px-4 py-2.5 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-200 text-xs sm:text-sm font-bold hover:bg-amber-500/30 transition">
+              💰 Quit & Take Banked / खेळ थांबवा
+            </button>
+
+            <div class="flex items-center gap-3">
+              <button onclick="lockAnswer()" id="lock-btn" disabled class="hidden px-6 py-2.5 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg disabled:opacity-40 transition">
+                🔒 Lock / लॉक करा
+              </button>
+
+              <button onclick="nextQuestion()" id="next-btn" class="hidden px-6 py-2.5 rounded-full bg-gradient-to-r from-emerald-400 to-green-600 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg hover:scale-105 transition">
+                ➡️ Next / पुढील प्रश्न
+              </button>
+            </div>
+          </div>
+
+          <!-- FEEDBACK & EXPLANATION CARD -->
+          <div id="explanation-box" class="hidden rounded-2xl bg-indigo-950/90 border border-amber-400/50 p-4 text-sm text-amber-100 leading-relaxed shadow-lg">
+            <div class="font-bold text-amber-300 mb-1">📘 Note / सविस्तर माहिती:</div>
+            <p id="explanation-text"></p>
+          </div>
+        </div>
+
+        <!-- RIGHT: 16-STEP PRIZE LADDER -->
+        <div class="lg:col-span-4 melody-container rounded-2xl p-3.5">
+          <div class="flex items-center justify-between border-b border-amber-500/30 pb-2 mb-2">
+            <h3 class="text-sm font-extrabold text-amber-300 uppercase tracking-wider">
+              🏆 Prize Ladder (16 Qs)
+            </h3>
+            <span class="text-[11px] text-emerald-300 font-semibold">★ Safe</span>
+          </div>
+          <ul id="prize-ladder-list" class="space-y-1 text-xs sm:text-sm font-bold"></ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== COMMENTS SECTION ==================== -->
+    <section class="melody-container rounded-3xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-400/30 pb-3">
+        <div>
+          <h3 class="text-base sm:text-lg font-black text-amber-300">
+            💬 Comments / अभिप्राय व सूचना
+          </h3>
+          <p class="text-xs text-indigo-200">
+            Share your feedback, exam prep experience, or suggestions for Create by- Shivaji Deshmukh.
+          </p>
+        </div>
+        <span id="comments-count-badge" class="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-200 text-xs font-bold">
+          2 Comments
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <input type="text" id="comment-name" placeholder="Your Name / तुमचे नाव" class="px-3.5 py-2 rounded-xl bg-[#090624] border border-amber-500/40 text-white text-xs sm:text-sm" />
+        <input type="text" id="comment-text" placeholder="Write your comment / तुमचा अभिप्राय लिहा..." class="sm:col-span-2 px-3.5 py-2 rounded-xl bg-[#090624] border border-amber-500/40 text-white text-xs sm:text-sm" />
+      </div>
+      <div class="flex justify-end">
+        <button onclick="addComment()" class="px-5 py-2 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-extrabold text-xs sm:text-sm shadow hover:scale-105 transition">
+          ✉️ Post Comment / अभिप्राय पाठवा
+        </button>
+      </div>
+
+      <div id="comments-list" class="space-y-2.5 max-h-60 overflow-y-auto pr-1"></div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="relative z-20 border-t border-amber-500/30 bg-[#07041c]/95 py-4 px-4 text-center space-y-1">
+    <p class="text-xs sm:text-sm font-black text-amber-300 tracking-wide">
+      मेलोडी (Melody) — रणभूमी ज्ञानाची • Create by- Shivaji Deshmukh
+    </p>
+    <p class="text-[11px] text-amber-100/80">
+      यांमधील पैसे हे काल्पनिक स्वरूपाचे आहेत. तुमचे ज्ञान हीच खरी संपती आहे.
+    </p>
+  </footer>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- AUDIENCE POLL MODAL -->
+  <div id="poll-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="max-w-md w-full rounded-3xl bg-[#130c47] border-2 border-amber-400 p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-amber-300">📊 Audience Poll / ऑडियन्स पोल</h3>
+        <button onclick="closeModal('poll-modal')" class="text-amber-200 hover:text-white text-xl font-bold">✕</button>
+      </div>
+      <div class="grid grid-cols-4 gap-3 items-end h-44 pt-4 px-2 bg-[#090624] rounded-2xl border border-indigo-500/30">
+        <div class="flex flex-col items-center h-full justify-end">
+          <span id="poll-pct-0" class="text-xs font-bold text-amber-300 mb-1">0%</span>
+          <div id="poll-bar-0" class="w-10 bg-gradient-to-t from-amber-600 to-amber-300 rounded-t-lg transition-all duration-700" style="height: 10%"></div>
+          <span class="text-xs font-extrabold mt-1">A</span>
+        </div>
+        <div class="flex flex-col items-center h-full justify-end">
+          <span id="poll-pct-1" class="text-xs font-bold text-amber-300 mb-1">0%</span>
+          <div id="poll-bar-1" class="w-10 bg-gradient-to-t from-amber-600 to-amber-300 rounded-t-lg transition-all duration-700" style="height: 10%"></div>
+          <span class="text-xs font-extrabold mt-1">B</span>
+        </div>
+        <div class="flex flex-col items-center h-full justify-end">
+          <span id="poll-pct-2" class="text-xs font-bold text-amber-300 mb-1">0%</span>
+          <div id="poll-bar-2" class="w-10 bg-gradient-to-t from-amber-600 to-amber-300 rounded-t-lg transition-all duration-700" style="height: 10%"></div>
+          <span class="text-xs font-extrabold mt-1">C</span>
+        </div>
+        <div class="flex flex-col items-center h-full justify-end">
+          <span id="poll-pct-3" class="text-xs font-bold text-amber-300 mb-1">0%</span>
+          <div id="poll-bar-3" class="w-10 bg-gradient-to-t from-amber-600 to-amber-300 rounded-t-lg transition-all duration-700" style="height: 10%"></div>
+          <span class="text-xs font-extrabold mt-1">D</span>
+        </div>
+      </div>
+      <button onclick="closeModal('poll-modal')" class="w-full py-2.5 rounded-full bg-amber-500 text-slate-950 font-extrabold text-sm">OK</button>
+    </div>
+  </div>
+
+  <!-- HINT MODAL -->
+  <div id="hint-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="max-w-md w-full rounded-3xl bg-[#130c47] border-2 border-amber-400 p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-amber-300">💡 संकेत सूचक (Hint)</h3>
+        <button onclick="closeModal('hint-modal')" class="text-amber-200 hover:text-white text-xl font-bold">✕</button>
+      </div>
+      <div class="p-4 rounded-2xl bg-[#090624] border border-amber-400/40 text-amber-100 text-sm sm:text-base leading-relaxed">
+        <p id="hint-modal-text"></p>
+      </div>
+      <button onclick="closeModal('hint-modal')" class="w-full py-2.5 rounded-full bg-amber-500 text-slate-950 font-extrabold text-sm">OK</button>
+    </div>
+  </div>
+
+  <!-- ₹1 PAID SET UNLOCK MODAL -->
+  <div id="pay-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="max-w-md w-full rounded-3xl bg-[#140d4a] border-2 border-amber-400 p-6 shadow-2xl space-y-4 text-center">
+      <div class="w-14 h-14 mx-auto rounded-full bg-amber-500/20 border border-amber-400 flex items-center justify-center text-2xl">🔒</div>
+      <h3 id="pay-modal-title" class="text-xl font-extrabold gold-text">Unlock Set - ₹1</h3>
+      <p class="text-xs sm:text-sm text-indigo-100 leading-relaxed">
+        Pay <strong>₹1</strong> via UPI to unlock this set: <strong id="display-upi-id" class="text-amber-300">sdeshmukh1965@oksbi</strong>
+      </p>
+      <div class="p-4 rounded-2xl bg-white text-slate-900 max-w-[200px] mx-auto shadow-inner">
+        <div class="text-[11px] font-extrabold text-indigo-900 mb-1">UPI QR (₹1.00)</div>
+        <svg viewBox="0 0 100 100" class="w-28 h-28 mx-auto border border-slate-300 p-1">
+          <rect width="100" height="100" fill="#fff"/>
+          <rect x="8" y="8" width="24" height="24" fill="none" stroke="#000" stroke-width="4"/>
+          <rect x="14" y="14" width="12" height="12" fill="#000"/>
+          <rect x="68" y="8" width="24" height="24" fill="none" stroke="#000" stroke-width="4"/>
+          <rect x="74" y="14" width="12" height="12" fill="#000"/>
+          <rect x="8" y="68" width="24" height="24" fill="none" stroke="#000" stroke-width="4"/>
+          <rect x="14" y="74" width="12" height="12" fill="#000"/>
+          <rect x="38" y="42" width="22" height="22" fill="#1e1b4b"/>
+          <text x="49" y="56" font-size="9" fill="#fbbf24" text-anchor="middle" font-weight="bold">₹1</text>
+        </svg>
+      </div>
+      <div class="space-y-2 pt-1">
+        <button onclick="confirmUnlockPaidSet()" class="w-full py-3 rounded-full bg-gradient-to-r from-emerald-400 to-green-600 text-slate-950 font-extrabold text-sm shadow-lg hover:scale-[1.02] transition">
+          ✅ Confirm ₹1 Payment & Open Set
+        </button>
+        <button onclick="closeModal('pay-modal')" class="w-full py-2 rounded-full bg-white/10 text-amber-100 text-xs font-semibold">
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAME OVER / SCORECARD MODAL -->
+  <div id="result-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="max-w-md w-full rounded-3xl bg-gradient-to-b from-[#1e1266] to-[#0c072e] border-2 border-amber-400 p-6 shadow-2xl space-y-4">
+      <div class="text-center space-y-1">
+        <div id="result-emoji" class="text-5xl">🏆</div>
+        <h3 id="result-title" class="text-2xl font-extrabold gold-text">Scorecard</h3>
+        <p id="result-subtitle" class="text-xs text-indigo-100"></p>
+      </div>
+      <div class="p-4 rounded-2xl bg-[#090624] border border-amber-400/50 space-y-2 text-xs sm:text-sm">
+        <div class="flex justify-between items-center border-b border-indigo-500/20 pb-2">
+          <span class="text-amber-200">Final Amount (Virtual):</span>
+          <span id="result-prize" class="text-xl font-black text-amber-300">₹ 0</span>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="text-indigo-200">Mistakes / चुका:</span>
+          <span id="score-mistakes" class="font-extrabold text-rose-300">0 / 3</span>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="text-indigo-200">30% Deduction Applied:</span>
+          <span id="score-deduction" class="font-extrabold text-amber-200">No</span>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="text-indigo-200">2X Bonus Questions:</span>
+          <span id="score-2x-count" class="font-extrabold text-emerald-300">0</span>
+        </div>
+      </div>
+      <p class="text-[11px] text-center text-amber-200/85 font-semibold">
+        यांमधील पैसे हे काल्पनिक स्वरूपाचे आहेत. तुमचे ज्ञान हीच खरी संपती आहे.
+      </p>
+      <div class="flex gap-3 pt-1">
+        <button onclick="replayCurrentSet()" class="flex-1 py-2.5 rounded-full bg-amber-500 text-slate-950 font-extrabold text-sm">🔄 Play Again</button>
+        <button onclick="closeResultAndHome()" class="flex-1 py-2.5 rounded-full bg-indigo-600 text-white font-extrabold text-sm">🏠 Sets</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN / UPI / CUSTOM QUESTION MODAL -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="max-w-2xl w-full rounded-3xl bg-[#120b42] border-2 border-amber-400 p-5 sm:p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-amber-500/30 pb-2">
+        <h3 class="text-lg font-extrabold text-amber-300">⚙️ Admin • Create by- Shivaji Deshmukh</h3>
+        <button onclick="closeModal('admin-modal')" class="text-amber-200 hover:text-white text-xl font-bold">✕</button>
+      </div>
+
+      <div class="p-3.5 rounded-2xl bg-[#090624] border border-amber-400/30 space-y-2">
+        <label class="block text-xs font-extrabold text-amber-300">💳 UPI ID for ₹1 Paid Sets:</label>
+        <div class="flex gap-2">
+          <input type="text" id="admin-upi-input" class="flex-1 px-3 py-1.5 rounded-xl bg-[#160f4f] border border-amber-500/40 text-white text-xs" />
+          <button onclick="saveUpiId()" class="px-4 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-xs">Save UPI</button>
+        </div>
+        <p id="upi-save-msg" class="text-xs text-emerald-400 hidden"></p>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        <button onclick="unlockAllSetsAdmin()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">🔓 Unlock All 62 Sets</button>
+        <button onclick="resetAllLocksAdmin()" class="px-4 py-2 rounded-xl bg-rose-600/30 border border-rose-400/50 text-rose-200 text-xs font-bold">🔒 Lock Sets 6–62 (₹1)</button>
+      </div>
+
+      <div class="space-y-2.5 bg-[#090624] p-4 rounded-2xl border border-indigo-500/30">
+        <div class="text-xs font-bold text-amber-300">+ Add Custom Question (Set 1–62):</div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="text-[11px] text-indigo-200">Set Number (1-62):</label>
+            <input type="number" id="adm-set-num" min="1" max="62" value="6" class="w-full mt-1 px-3 py-1.5 rounded-lg bg-[#160f4f] border border-amber-500/40 text-white text-xs" />
+          </div>
+          <div>
+            <label class="text-[11px] text-indigo-200">Correct Option:</label>
+            <select id="adm-correct" class="w-full mt-1 px-3 py-1.5 rounded-lg bg-[#160f4f] border border-amber-500/40 text-white text-xs">
+              <option value="0">A</option>
+              <option value="1">B</option>
+              <option value="2">C</option>
+              <option value="3">D</option>
+            </select>
+          </div>
+        </div>
+        <input type="text" id="adm-q-en" placeholder="Question (English)" class="w-full px-3 py-1.5 rounded-lg bg-[#160f4f] border border-amber-500/40 text-white text-xs" />
+        <input type="text" id="adm-q-hi" placeholder="प्रश्न (हिन्दी)" class="w-full px-3 py-1.5 rounded-lg bg-[#160f4f] border border-amber-500/40 text-white text-xs" />
+        <input type="text" id="adm-q-mr" placeholder="प्रश्न (मराठी)" class="w-full px-3 py-1.5 rounded-lg bg-[#160f4f] border border-amber-500/40 text-white text-xs" />
+        <div class="grid grid-cols-2 gap-2">
+          <input type="text" id="adm-opt-0" placeholder="Option A" class="px-3 py-1.5 rounded-lg bg-[#160f4f] border border-amber-500/40 text-white text-xs" />
+          <input type="text" id="adm-opt-1" placeholder="Option B" class="px-3 py-1.5 rounded-lg bg-[#160f4f] border border-amber-500/40 text-white text-xs" />
+          <input type="text" id="adm-opt-2" placeholder="Option C" class="px-3 py-1.5 rounded-lg bg-[#160f4f] border border-amber-500/40 text-white text-xs" />
+          <input type="text" id="adm-opt-3" placeholder="Option D" class="px-3 py-1.5 rounded-lg bg-[#160f4f] border border-amber-500/40 text-white text-xs" />
+        </div>
+        <input type="text" id="adm-hint" placeholder="Hint / संकेत सूचक" class="w-full px-3 py-1.5 rounded-lg bg-[#160f4f] border border-amber-500/40 text-white text-xs" />
+        <button onclick="saveCustomQuestion()" class="w-full py-2 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-xs">💾 Save Question</button>
+        <p id="adm-feedback" class="text-xs text-emerald-400 font-semibold hidden"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ENGINE ==================== -->
+  <script>
+    /* ==========================================================================
+       1. SOUND EFFECTS, EXTENDED BACKGROUND MUSIC & HOST VOICE NARRATION
+       ========================================================================== */
+    let sfxEnabled = true;
+    let musicEnabled = false;
+    let voiceEnabled = true;
+    let audioCtx = null;
+    let bgmInterval = null;
+    let bgmIdx = 0;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playTone(freq, type, duration, vol = 0.22, delay = 0) {
+      if (!sfxEnabled) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + delay);
+        osc.stop(audioCtx.currentTime + delay + duration);
+      } catch (e) {}
+    }
+
+    function speakHost(text) {
+      if (!voiceEnabled || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = currentLang === 'en' ? 'en-IN' : (currentLang === 'hi' ? 'hi-IN' : 'mr-IN');
+        // Deep, authoritative host cadence
+        utter.pitch = 0.78;
+        utter.rate = 0.94;
+        utter.volume = 1.0;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    const SFX = {
+      tick: () => playTone(940, 'sine', 0.07, 0.09, 0),
+      lock: () => {
+        playTone(329.63, 'sawtooth', 0.28, 0.24, 0);
+        playTone(220.00, 'sawtooth', 0.5, 0.26, 0.18);
+      },
+      correct: () => {
+        playTone(523.25, 'triangle', 0.22, 0.26, 0);
+        playTone(659.25, 'triangle', 0.22, 0.26, 0.14);
+        playTone(783.99, 'triangle', 0.28, 0.26, 0.28);
+        playTone(1046.5, 'triangle', 0.65, 0.28, 0.42);
+      },
+      bonus2x: () => {
+        playTone(440, 'triangle', 0.18, 0.25, 0);
+        playTone(659.25, 'triangle', 0.18, 0.25, 0.12);
+        playTone(880, 'triangle', 0.5, 0.28, 0.24);
+      },
+      wrong: () => {
+        playTone(185, 'sawtooth', 0.4, 0.28, 0);
+        playTone(123.47, 'sawtooth', 0.75, 0.3, 0.25);
+        speakHost(currentLang === 'en' ? 'Are chukla! Wrong answer.' : 'अरे चुकलं! उत्तर चुकलं आहे.');
+      },
+      deduction30: () => {
+        playTone(293.66, 'sawtooth', 0.28, 0.25, 0);
+        playTone(196.00, 'sawtooth', 0.55, 0.25, 0.22);
+      },
+      lifeline: () => {
+        playTone(587.33, 'sine', 0.2, 0.2, 0);
+        playTone(880, 'sine', 0.35, 0.2, 0.14);
+      }
+    };
+
+    function toggleSfx() {
+      sfxEnabled = !sfxEnabled;
+      document.getElementById('sfx-icon').textContent = sfxEnabled ? '🔊' : '🔇';
+      if (sfxEnabled) SFX.lifeline();
+    }
+
+    function toggleMusic() {
+      musicEnabled = !musicEnabled;
+      document.getElementById('music-icon').textContent = musicEnabled ? '🎶' : '🎵';
+      if (musicEnabled) {
+        initAudio();
+        startExtendedMusic();
+      } else {
+        stopExtendedMusic();
+      }
+    }
+
+    function toggleVoice() {
+      voiceEnabled = !voiceEnabled;
+      document.getElementById('voice-icon').textContent = voiceEnabled ? '🎙️' : '🤫';
+      if (!voiceEnabled && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    // Extended, richer & clearer ambient studio drone + melody loop
+    function startExtendedMusic() {
+      stopExtendedMusic();
+      const sequence = [146.83, 196.00, 220.00, 293.66, 261.63, 220.00, 196.00, 164.81];
+      bgmInterval = setInterval(() => {
+        if (!musicEnabled || !audioCtx) return;
+        try {
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const freq = sequence[bgmIdx % sequence.length];
+          const osc = audioCtx.createOscillator();
+          const sub = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          osc.type = 'triangle';
+          sub.type = 'sine';
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          sub.frequency.setValueAtTime(freq * 0.5, audioCtx.currentTime);
+
+          gain.gain.setValueAtTime(0.09, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.85);
+
+          osc.connect(gain);
+          sub.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start();
+          sub.start();
+          osc.stop(audioCtx.currentTime + 1.9);
+          sub.stop(audioCtx.currentTime + 1.9);
+          bgmIdx++;
+        } catch (e) {}
+      }, 1900);
+    }
+
+    function stopExtendedMusic() {
+      if (bgmInterval) {
+        clearInterval(bgmInterval);
+        bgmInterval = null;
+      }
+    }
+
+    /* ==========================================================================
+       2. LANGUAGE SWITCHER (EN / HI / MR)
+       ========================================================================== */
+    let currentLang = 'en';
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      ['en', 'hi', 'mr'].forEach(l => {
+        const btn = document.getElementById('lang-' + l);
+        btn.className = l === lang
+          ? 'px-2.5 py-1 rounded-full text-xs font-bold transition bg-amber-500 text-slate-950'
+          : 'px-2.5 py-1 rounded-full text-xs font-bold transition text-amber-100 hover:text-white';
+      });
+      renderSetsGrid();
+      if (!document.getElementById('game-view').classList.contains('hidden')) {
+        renderCurrentQuestion(false);
+        renderPrizeLadder();
+      }
+    }
+
+    /* ==========================================================================
+       3. PRIZE LADDER (16 LEVELS: ₹1,000 TO ₹7 CRORE)
+       ========================================================================== */
+    const PRIZES = [
+      { level: 1, value: 1000, label: '₹ 1,000', safe: false },
+      { level: 2, value: 2000, label: '₹ 2,000', safe: false },
+      { level: 3, value: 3000, label: '₹ 3,000', safe: false },
+      { level: 4, value: 5000, label: '₹ 5,000', safe: false },
+      { level: 5, value: 10000, label: '₹ 10,000', safe: true },
+      { level: 6, value: 20000, label: '₹ 20,000', safe: false },
+      { level: 7, value: 40000, label: '₹ 40,000', safe: false },
+      { level: 8, value: 80000, label: '₹ 80,000', safe: false },
+      { level: 9, value: 160000, label: '₹ 1,60,000', safe: false },
+      { level: 10, value: 320000, label: '₹ 3,20,000', safe: true },
+      { level: 11, value: 640000, label: '₹ 6,40,000', safe: false },
+      { level: 12, value: 1250000, label: '₹ 12,50,000', safe: false },
+      { level: 13, value: 2500000, label: '₹ 25,00,000', safe: false },
+      { level: 14, value: 5000000, label: '₹ 50,00,000', safe: false },
+      { level: 15, value: 10000000, label: '₹ 1 कोटी (1 Crore)', safe: false },
+      { level: 16, value: 70000000, label: '₹ 7 कोटी (7 Crore)', safe: true }
+    ];
+
+    function formatINR(num) {
+      if (num >= 10000000) {
+        const cr = (num / 10000000).toFixed(2).replace(/\.00$/, '');
+        return `₹ ${cr} कोटी`;
+      }
+      return '₹ ' + Math.round(num).toLocaleString('en-IN');
+    }
+
+    /* ==========================================================================
+       4. VERIFIED QUESTION BANK (EASY EARLY -> HARD/RARE LATER)
+       ========================================================================== */
+    const VERIFIED_QUESTIONS = [
+      // Q1 (Easy)
+      {
+        q: {
+          en: 'Which city is the sub-capital (winter capital) of Maharashtra?',
+          hi: 'महाराष्ट्र की उपराजधानी (शीतकालीन राजधानी) कौन सी है?',
+          mr: 'महाराष्ट्राची उपराजधानी (हिवाळी राजधानी) कोणती आहे?'
+        },
+        opts: {
+          en: ['Nagpur', 'Pune', 'Nashik', 'Chhatrapati Sambhajinagar'],
+          hi: ['नागपुर', 'पुणे', 'नासिक', 'छत्रपती संभाजीनगर'],
+          mr: ['नागपूर', 'पुणे', 'नाशिक', 'छत्रपती संभाजीनगर']
+        },
+        ans: 0,
+        hint: { en: 'Located in Vidarbha, famous for oranges.', hi: 'विदर्भ में स्थित, संतरे के लिए प्रसिद्ध।', mr: 'विदर्भात स्थित, संत्र्यांसाठी प्रसिद्ध.' },
+        exp: { en: 'Nagpur is the winter/sub-capital of Maharashtra.', hi: 'नागपुर महाराष्ट्र की उपराजधानी है।', mr: 'नागपूर ही महाराष्ट्राची उपराजधानी आहे.' }
+      },
+      // Q2 (Easy)
+      {
+        q: {
+          en: 'On which date is Constitution Day (Samvidhan Divas) celebrated in India?',
+          hi: 'भारत में संविधान दिवस किस तिथि को मनाया जाता है?',
+          mr: 'भारतात संविधान दिन कोणत्या तारखेला साजरा केला जातो?'
+        },
+        opts: {
+          en: ['15 August', '26 January', '26 November', '14 April'],
+          hi: ['१५ अगस्त', '२६ जनवरी', '२६ नवंबर', '१४ अप्रैल'],
+          mr: ['१५ ऑगस्ट', '२६ जानेवारी', '२६ नोव्हेंबर', '१४ एप्रिल']
+        },
+        ans: 2,
+        hint: { en: 'The Constituent Assembly adopted the Constitution on this day in 1949.', hi: '१९४९ में इसी दिन संविधान को अंगीकृत किया गया था।', mr: '१९४९ मध्ये याच दिवशी संविधान स्वीकारले गेले.' },
+        exp: { en: 'India adopted its Constitution on 26 November 1949.', hi: '२६ नवंबर १९४९ को संविधान अंगीकृत किया गया।', mr: '२६ नोव्हेंबर १९४९ रोजी संविधान स्वीकारण्यात आले.' }
+      },
+      // Q3 (Easy)
+      {
+        q: {
+          en: 'In which district of Maharashtra does the Godavari River originate?',
+          hi: 'गोदावरी नदी महाराष्ट्र के किस जिले से निकलती है?',
+          mr: 'गोदावरी नदी महाराष्ट्रातील कोणत्या जिल्ह्यात उगम पावते?'
+        },
+        opts: {
+          en: ['Satara', 'Nashik', 'Kolhapur', 'Ahilyanagar'],
+          hi: ['सातारा', 'नासिक', 'कोल्हापुर', 'अहिल्यानगर'],
+          mr: ['सातारा', 'नाशिक', 'कोल्हापूर', 'अहिल्यानगर']
+        },
+        ans: 1,
+        hint: { en: 'Originates from Brahmagiri near Trimbakeshwar.', hi: 'त्र्यंबकेश्वर के पास ब्रह्मगिरी से निकलती है।', mr: 'त्र्यंबकेश्वरजवळ ब्रह्मगिरी येथे उगम पावते.' },
+        exp: { en: 'Godavari rises at Trimbakeshwar in Nashik district.', hi: 'गोदावरी नासिक के त्र्यंबकेश्वर से निकलती है।', mr: 'गोदावरी नाशिक जिल्ह्यातील त्र्यंबकेश्वर येथे उगम पावते.' }
+      },
+      // Q4 (Easy)
+      {
+        q: {
+          en: 'Who was the first Governor-General of independent India?',
+          hi: 'स्वतंत्र भारत के प्रथम गवर्नर-जनरल कौन थे?',
+          mr: 'स्वतंत्र भारताचे पहिले गव्हर्नर-जनरल कोण होते?'
+        },
+        opts: {
+          en: ['Lord Mountbatten', 'C. Rajagopalachari', 'Dr. Rajendra Prasad', 'Jawaharlal Nehru'],
+          hi: ['लॉर्ड माउंटबेटन', 'सी. राजगोपालाचारी', 'डॉ. राजेंद्र प्रसाद', 'जवाहरलाल नेहरू'],
+          mr: ['लॉर्ड माउंटबॅटन', 'सी. राजगोपालाचारी', 'डॉ. राजेंद्र प्रसाद', 'जवाहरलाल नेहरू']
+        },
+        ans: 0,
+        hint: { en: 'He served immediately after independence in August 1947; Rajagopalachari was the first Indian Governor-General.', hi: 'वे अगस्त १९४७ के तुरंत बाद पद पर रहे; राजगोपालाचारी प्रथम भारतीय गवर्नर-जनरल थे।', mr: 'ऑगस्ट १९४७ नंतर लगेच ते पदावर होते; राजगोपालाचारी पहिले भारतीय गव्हर्नर-जनरल होते.' },
+        exp: { en: 'Lord Mountbatten was the first Governor-General of independent India; C. Rajagopalachari was the first Indian one.', hi: 'लॉर्ड माउंटबेटन स्वतंत्र भारत के प्रथम गवर्नर-जनरल और सी. राजगोपालाचारी प्रथम भारतीय गवर्नर-जनरल थे।', mr: 'लॉर्ड माउंटबॅटन हे स्वतंत्र भारताचे पहिले गव्हर्नर-जनरल आणि सी. राजगोपालाचारी पहिले भारतीय गव्हर्नर-जनरल होते.' }
+      },
+      // Q5 (Easy-Moderate)
+      {
+        q: {
+          en: 'Which Article of the Indian Constitution deals with the Right to Equality?',
+          hi: 'भारतीय संविधान का कौन सा अनुच्छेद समानता के अधिकार से संबंधित है?',
+          mr: 'भारतीय संविधानातील कोणता कलम समतेच्या हक्काशी संबंधित आहे?'
+        },
+        opts: {
+          en: ['Article 14', 'Article 19', 'Article 21', 'Article 32'],
+          hi: ['अनुच्छेद १४', 'अनुच्छेद १९', 'अनुच्छेद २१', 'अनुच्छेद ३२'],
+          mr: ['कलम १४', 'कलम १९', 'कलम २१', 'कलम ३२']
+        },
+        ans: 0,
+        hint: { en: 'Equality before law and equal protection of the laws.', hi: 'विधि के समक्ष समता और विधियों का समान संरक्षण।', mr: 'कायद्यापुढे समानता आणि कायद्याचे समान संरक्षण.' },
+        exp: { en: 'Article 14 guarantees equality before law and equal protection of laws.', hi: 'अनुच्छेद १४ विधि के समक्ष समता का अधिकार देता है।', mr: 'कलम १४ कायद्यापुढे समानतेचा हक्क देते.' }
+      },
+      // Q6-Q16 (Harder & Rare Verified Questions)
+      {
+        q: {
+          en: 'What was the name of Winston Churchill’s 1940 secret sabotage organization known as "Churchill’s Secret Army"?',
+          hi: '१९४० में विंस्टन चर्चिल द्वारा स्थापित "चर्चिल की गुप्त सेना" नामक संस्था का नाम क्या था?',
+          mr: '१९४० मध्ये विन्स्टन चर्चिल यांनी स्थापन केलेल्या "चर्चिलची गुप्त सेना" या संस्थेचे नाव काय होते?'
+        },
+        opts: {
+          en: ['Special Operations Executive (SOE)', 'Special Air Service (SAS)', 'MI6', 'Royal Marines'],
+          hi: ['स्पेशल ऑपरेशन्स एग्जीक्यूटिव (SOE)', 'स्पेशल एयर सर्विस (SAS)', 'MI6', 'रॉयल मरीन'],
+          mr: ['स्पेशल ऑपरेशन्स एक्झिक्युटिव्ह (SOE)', 'स्पेशल एअर सर्व्हिस (SAS)', 'MI6', 'रॉयल मरीन']
+        },
+        ans: 0,
+        hint: { en: 'Its mandate was to "Set Europe Ablaze".', hi: 'इसका उद्देश्य "Set Europe Ablaze" था।', mr: 'याचे ब्रीदवाक्य "Set Europe Ablaze" होते.' },
+        exp: { en: 'SOE was founded in July 1940 for espionage and sabotage in Axis-occupied Europe.', hi: 'जुलाई १९४० में SOE की स्थापना हुई।', mr: 'जुलै १९४० मध्ये SOE ची स्थापना झाली.' }
+      },
+      {
+        q: {
+          en: 'Which 1893 border line was demarcated between British India and Afghanistan?',
+          hi: '१८९३ में ब्रिटिश भारत और अफगानिस्तान के बीच कौन सी सीमा रेखा तय हुई?',
+          mr: '१८९३ मध्ये ब्रिटिश भारत आणि अफगाणिस्तानदरम्यान कोणती सीमा रेषा निश्चित झाली?'
+        },
+        opts: {
+          en: ['McMahon Line', 'Radcliffe Line', 'Durand Line', 'Hindenburg Line'],
+          hi: ['मैकमोहन रेखा', 'रैडक्लिफ रेखा', 'डूरंड रेखा', 'हिंडनबर्ग रेखा'],
+          mr: ['मॅकमोहन रेषा', 'रेडक्लिफ रेषा', 'ड्युरंड रेषा', 'हिंडनबर्ग रेषा']
+        },
+        ans: 2,
+        hint: { en: 'Named after British diplomat Sir Mortimer.', hi: 'ब्रिटिश राजनयिक सर मोर्टिमर के नाम पर।', mr: 'ब्रिटिश मुत्सद्दी सर मॉर्टिमर यांच्या नावावरून.' },
+        exp: { en: 'The Durand Line was agreed upon in 1893.', hi: '१८९३ में डूरंड रेखा तय हुई।', mr: '१८९३ मध्ये ड्युरंड रेषा निश्चित झाली.' }
+      },
+      {
+        q: {
+          en: 'Who operated the secret underground radio in Mumbai during the 1942 Quit India Movement?',
+          hi: '१९४२ के भारत छोड़ो आंदोलन में मुंबई से गुप्त रेडियो किसने चलाया?',
+          mr: '१९४२ च्या भारत छोडो आंदोलनात मुंबईतून गुप्त रेडिओ कोणी चालवला?'
+        },
+        opts: {
+          en: ['Aruna Asaf Ali', 'Usha Mehta', 'Sucheta Kripalani', 'Sarojini Naidu'],
+          hi: ['अरुणा आसफ अली', 'उषा मेहता', 'सुचेता कृपलानी', 'सरोजिनी नायडू'],
+          mr: ['अरुणा असफ अली', 'उषा मेहता', 'सुचेता कृपलानी', 'सरोजिनी नायडू']
+        },
+        ans: 1,
+        hint: { en: 'Dr. Ram Manohar Lohia broadcast messages through this station.', hi: 'डॉ. राममनोहर लोहिया यहाँ से प्रसारण करते थे।', mr: 'डॉ. राममनोहर लोहिया येथून संदेश देत.' },
+        exp: { en: 'Usha Mehta ran the Secret Congress Radio in August 1942.', hi: 'उषा मेहता ने गुप्त कांग्रेस रेडियो चलाया।', mr: 'उषा मेहता यांनी गुप्त रेडिओ चालवला.' }
+      },
+      {
+        q: {
+          en: 'Which of these is NOT one of the seven limbs in Kautilya’s Saptanga Theory?',
+          hi: 'कौटिल्य के सप्तांग सिद्धांत में इनमें से कौन सा अंग नहीं है?',
+          mr: 'कौटिल्याच्या सप्तांग सिद्धांतात खालीलपैकी कोणता घटक नाही?'
+        },
+        opts: {
+          en: ['Swami', 'Amatya', 'Senapati', 'Mitra'],
+          hi: ['स्वामी', 'अमात्य', 'सेनापति', 'मित्र'],
+          mr: ['स्वामी', 'अमात्य', 'सेनापती', 'मित्र']
+        },
+        ans: 2,
+        hint: { en: 'Kautilya calls the military/force element "Danda".', hi: 'कौटिल्य ने सेना/बल को "दंड" कहा है।', mr: 'कौटिल्याने सैन्यासाठी "दंड" हा शब्द वापरला आहे.' },
+        exp: { en: 'Saptanga includes Swami, Amatya, Janapada, Durga, Kosha, Danda, and Mitra.', hi: 'सप्तांग में दंड अंग है, सेनापति नहीं।', mr: 'सप्तांगात दंड आहे, सेनापती स्वतंत्र अंग नाही.' }
+      },
+      {
+        q: {
+          en: 'Under which Article can the President of India promulgate an Ordinance?',
+          hi: 'भारतीय संविधान के किस अनुच्छेद के तहत राष्ट्रपति अध्यादेश जारी करते हैं?',
+          mr: 'भारतीय संविधानाच्या कोणत्या कलमानुसार राष्ट्रपती अध्यादेश काढतात?'
+        },
+        opts: {
+          en: ['Article 123', 'Article 213', 'Article 356', 'Article 72'],
+          hi: ['अनुच्छेद १२३', 'अनुच्छेद २१३', 'अनुच्छेद ३५६', 'अनुच्छेद ७२'],
+          mr: ['कलम १२३', 'कलम २१३', 'कलम ३५६', 'कलम ७२']
+        },
+        ans: 0,
+        hint: { en: 'Sequential digits 1-2-3.', hi: '१, २, ३ क्रम याद रखें।', mr: '१, २, ३ हे सलग आकडे लक्षात ठेवा.' },
+        exp: { en: 'Article 123 empowers the President to issue Ordinances.', hi: 'अनुच्छेद १२३ राष्ट्रपति को अध्यादेश की शक्ति देता है।', mr: 'कलम १२३ राष्ट्रपतींना अध्यादेशाचा अधिकार देते.' }
+      },
+      {
+        q: {
+          en: 'Which silver ceiling in Delhi’s Red Fort was melted before the 1761 Panipat campaign?',
+          hi: '१७६१ के पानीपत अभियान से पहले लाल किले की कौन सी चांदी की छत पिघलाई गई?',
+          mr: '१७६१ च्या पानिपत मोहिमेपूर्वी लाल किल्ल्यातील कोणती चांदीची छत वितळवली गेली?'
+        },
+        opts: {
+          en: ['Silver ceiling of Diwan-i-Khas', 'Peacock Throne', 'Moti Masjid', 'Lahori Gate'],
+          hi: ['दीवान-ए-खास की चांदी की छत', 'मयूर सिंहासन', 'मोती मस्जिद', 'लाहौर दरवाजा'],
+          mr: ['दिवाण-ई-खासची चांदीची छत', 'मयूर सिंहासन', 'मोती मशीद', 'लाहोर दरवाजा']
+        },
+        ans: 0,
+        hint: { en: 'The silver ceiling of the Hall of Private Audience.', hi: 'दीवान-ए-खास की छत।', mr: 'दिवाण-ई-खास सभागृहाचे छत.' },
+        exp: { en: 'The silver ceiling of Diwan-i-Khas was melted into coins to fund troops.', hi: 'दीवान-ए-खास की छत पिघलाकर सिक्के ढाले गए।', mr: 'दिवाण-ई-खासची छत वितळवून नाणी पाडली गेली.' }
+      },
+      {
+        q: {
+          en: 'Who created mobile X-ray vans nicknamed "Little Curies" during World War I?',
+          hi: 'प्रथम विश्व युद्ध में मोबाइल एक्स-रे वैन "लिटिल क्यूरी" किसने बनाई?',
+          mr: 'पहिल्या महायुद्धात फिरत्या क्ष-किरण गाड्या "लिटल क्युरी" कोणी तयार केल्या?'
+        },
+        opts: {
+          en: ['Florence Nightingale', 'Marie Curie', 'Rosalind Franklin', 'Linus Pauling'],
+          hi: ['फ्लोरेंस नाइटिंगेल', 'मेरी क्यूरी', 'रोज़ालिंड फ्रैंकलिन', 'लिनस पॉलिंग'],
+          mr: ['फ्लोरेन्स नाइटिंगेल', 'मेरी क्युरी', 'रोझालिंड फ्रँकलिन', 'लिनस पॉलिंग']
+        },
+        ans: 1,
+        hint: { en: 'Two-time Nobel laureate in two different sciences.', hi: 'दो विज्ञान क्षेत्रों में नोबेल विजेता।', mr: 'दोन विज्ञान शाखांमध्ये नोबेल विजेत्या.' },
+        exp: { en: 'Marie Curie developed mobile radiological units for battlefield medicine.', hi: 'मेरी क्यूरी ने मोबाइल एक्स-रे वैन तैयार कीं।', mr: 'मेरी क्युरी यांनी युद्धभूमीवर फिरत्या एक्स-रे गाड्या नेल्या.' }
+      },
+      {
+        q: {
+          en: 'What term did JFK use for the 1962 naval encirclement of Cuba?',
+          hi: '१९६२ के क्यूबन मिसाइल संकट में कैनेडी ने घेराबंदी के लिए कौन सा शब्द कहा?',
+          mr: '१९६२ च्या क्युबन मिसाईल संकटात केनेडींनी क्युबाच्या नाकेबंदीसाठी कोणता शब्द वापरला?'
+        },
+        opts: {
+          en: ['Air Strike', 'Naval Quarantine', 'Operation Castro', 'Blockade'],
+          hi: ['एयर स्ट्राइक', 'नौसैनिक क्वारंटाइन', 'ऑपरेशन कास्त्रो', 'नाकाबंदी'],
+          mr: ['एअर स्ट्राईक', 'सागरी क्वारंटाईन (Naval Quarantine)', 'ऑपरेशन कास्त्रो', 'नाकाबंदी']
+        },
+        ans: 1,
+        hint: { en: 'Chosen to avoid triggering a formal war declaration.', hi: 'औपचारिक युद्ध स्थिति से बचने के लिए चुना गया।', mr: 'औपचारिक युद्धाची स्थिती टाळण्यासाठी निवडलेला शब्द.' },
+        exp: { en: 'JFK termed it a "quarantine" rather than a "blockade".', hi: 'कैनेडी ने "Naval Quarantine" शब्द का प्रयोग किया।', mr: 'केनेडी यांनी "Naval Quarantine" हा शब्द वापरला.' }
+      },
+      {
+        q: {
+          en: 'Which 1944 conference established both the IMF and the World Bank?',
+          hi: '१९४४ के किस सम्मेलन से IMF और विश्व बैंक बने?',
+          mr: '१९४४ च्या कोणत्या परिषदेतून IMF आणि जागतिक बँक स्थापन झाले?'
+        },
+        opts: {
+          en: ['Bretton Woods Conference', 'Yalta Conference', 'Potsdam Conference', 'Dumbarton Oaks'],
+          hi: ['ब्रेटन वुड्स सम्मेलन', 'याल्टा सम्मेलन', 'पॉट्सडैम सम्मेलन', 'डंबर्टन ओक्स'],
+          mr: ['ब्रेटन वूड्स परिषद', 'याल्टा परिषद', 'पॉट्सडॅम परिषद', 'डंबर्टन ओक्स']
+        },
+        ans: 0,
+        hint: { en: 'Held in New Hampshire in July 1944.', hi: 'जुलाई १९४४ में न्यू हैम्पशायर में हुआ।', mr: 'जुलै १९४४ मध्ये न्यू हॅम्पशायर येथे झाली.' },
+        exp: { en: 'Both institutions were created at the 1944 Bretton Woods Conference.', hi: '१९४४ के ब्रेटन वुड्स सम्मेलन में इनकी स्थापना हुई।', mr: '१९४४ च्या ब्रेटन वूड्स परिषदेतून IMF व World Bank जन्माला आले.' }
+      },
+      // Q15 (₹1 Crore - 2 Minutes Timer, No Lifeline)
+      {
+        q: {
+          en: 'Who was US President when Alaska was purchased from Russia in 1867?',
+          hi: '१८६७ में रूस से अलास्का खरीदते समय अमेरिका के राष्ट्रपति कौन थे?',
+          mr: '१८६७ मध्ये रशियाकडून अलास्का खरेदी करताना अमेरिकेचे अध्यक्ष कोण होते?'
+        },
+        opts: {
+          en: ['Andrew Johnson', 'Abraham Lincoln', 'Ulysses S. Grant', 'James Buchanan'],
+          hi: ['एंड्रयू जॉनसन', 'अब्राहम लिंकन', 'यूलिसिस ग्रांट', 'जेम्स बुकानन'],
+          mr: ['अँड्र्यू जॉनसन', 'अब्राहम लिंकन', 'युलिसिस ग्रँट', 'जेम्स बुकानन']
+        },
+        ans: 0,
+        hint: { en: 'He became the 17th US President after Lincoln’s assassination.', hi: 'लिंकन की हत्या के बाद वे १७वें राष्ट्रपति बने।', mr: 'लिंकन यांच्या हत्येनंतर ते १७ वे अध्यक्ष बनले.' },
+        exp: { en: 'Alaska was purchased under President Andrew Johnson in March 1867.', hi: 'राष्ट्रपति एंड्रयू जॉनसन के कार्यकाल में अलास्का खरीदा गया।', mr: 'अँड्र्यू जॉनसन यांच्या काळात १८६७ मध्ये अलास्का खरेदी झाले.' }
+      },
+      // Q16 (₹7 Crore - 2 Minutes Timer, No Lifeline)
+      {
+        q: {
+          en: 'Which US President signed the Atlantic Charter with Churchill aboard a warship in August 1941?',
+          hi: 'अगस्त १९४१ में युद्धपोत पर चर्चिल के साथ "अटलांटिक चार्टर" पर किसने हस्ताक्षर किए?',
+          mr: 'ऑगस्ट १९४१ मध्ये युद्धनौकेवर विन्स्टन चर्चिल यांच्यासोबत "अटलांटिक चार्टर" वर सही करणारे अमेरिकन अध्यक्ष कोण?'
+        },
+        opts: {
+          en: ['Harry Truman', 'Franklin D. Roosevelt', 'Woodrow Wilson', 'Dwight Eisenhower'],
+          hi: ['हैरी ट्रूमैन', 'फ्रैंकलिन डी. रूजवेल्ट', 'वुडरो विल्सन', 'ड्वाइट आइजनहावर'],
+          mr: ['हॅरी ट्रुमन', 'फ्रँकलिन डी. रूझवेल्ट', 'वुड्रो विल्सन', 'ड्वाइट आइझेनहॉवर']
+        },
+        ans: 1,
+        hint: { en: 'The only US President elected to four consecutive terms.', hi: 'लगातार चार बार राष्ट्रपति चुने जाने वाले एकमात्र नेता।', mr: 'सलग चार वेळा अध्यक्ष निवडून आलेले एकमेव नेते.' },
+        exp: { en: 'Franklin D. Roosevelt and Winston Churchill signed the Atlantic Charter in August 1941.', hi: 'रूजवेल्ट और चर्चिल ने अगस्त १९४१ में अटलांटिक चार्टर पर हस्ताक्षर किए।', mr: 'फ्रँकलिन डी. रूझवेल्ट व चर्चिल यांनी ऑगस्ट १९४१ मध्ये अटलांटिक चार्टरवर स्वाक्षरी केली.' }
+      }
+    ];
+
+    /* ==========================================================================
+       5. STORAGE STATE (VIEWS, PLAYERS, UNLOCKED SETS, UPI, CUSTOM QS, COMMENTS)
+       ========================================================================== */
+    const KEY_VIEWS = 'melody_views_v1';
+    const KEY_PLAYERS = 'melody_players_v1';
+    const KEY_UNLOCKED = 'melody_unlocked_v1';
+    const KEY_CUSTOM = 'melody_custom_v1';
+    const KEY_UPI = 'melody_upi_v1';
+    const KEY_COMMENTS = 'melody_comments_v1';
+
+    let globalViews = parseInt(localStorage.getItem(KEY_VIEWS) || '18450', 10);
+    let globalPlayers = parseInt(localStorage.getItem(KEY_PLAYERS) || '14820', 10);
+    let unlockedSets = JSON.parse(localStorage.getItem(KEY_UNLOCKED) || '[1,2,3,4,5]');
+    let customSets = JSON.parse(localStorage.getItem(KEY_CUSTOM) || '{}');
+    let creatorUpi = localStorage.getItem(KEY_UPI) || 'sdeshmukh1965@oksbi';
+    let commentsData = JSON.parse(localStorage.getItem(KEY_COMMENTS) || JSON.stringify([
+      { name: 'Ramesh Kulkarni', text: 'Great practice platform for MPSC & UPSC aspirants. Love the 2X pre-option rule!' },
+      { name: 'अनिता देशमुख', text: 'मेलोडी गेम खूप छान आहे. हिंदी व इंग्रजी नियम सोबत असल्यामुळे सर्वांना समजायला सोपे जाते.' }
+    ]));
+
+    let currentFilter = 'all';
+    let pendingUnlockSet = null;
+
+    function updateCountersUI() {
+      document.getElementById('global-views-count').textContent = globalViews.toLocaleString('en-IN');
+      document.getElementById('global-players-count').textContent = globalPlayers.toLocaleString('en-IN');
+    }
+
+    function getQuestionsForSet(setNum) {
+      const userQs = customSets[setNum] || [];
+      if (userQs.length >= 16) return userQs.slice(0, 16);
+      // Ensure Q1-Q5 stay accessible/easier at the start of every set while rotating deeper questions
+      const easyPart = VERIFIED_QUESTIONS.slice(0, 5);
+      const hardPool = VERIFIED_QUESTIONS.slice(5);
+      const offset = ((setNum - 1) * 2) % hardPool.length;
+      const rotatedHard = [...hardPool.slice(offset), ...hardPool.slice(0, offset)];
+      const full16 = [...easyPart, ...rotatedHard].slice(0, 16);
+      return [...userQs, ...full16].slice(0, 16);
+    }
+
+    /* ==========================================================================
+       6. 62 SETS GRID (1-5 FREE, 6-62 ₹1 PAID)
+       ========================================================================== */
+    function filterSets(type) {
+      currentFilter = type;
+      ['all', 'free', 'paid'].forEach(f => {
+        const btn = document.getElementById('filter-' + f);
+        btn.className = f === type
+          ? 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 transition'
+          : 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-950 text-amber-100 border border-amber-500/40 hover:bg-indigo-900 transition';
+      });
+      renderSetsGrid();
+    }
+
+    function renderSetsGrid() {
+      const grid = document.getElementById('sets-grid');
+      grid.innerHTML = '';
+      document.getElementById('unlocked-count-badge').textContent = `${unlockedSets.length} / 62`;
+
+      for (let i = 1; i <= 62; i++) {
+        const isFree = i <= 5;
+        const isUnlocked = isFree || unlockedSets.includes(i);
+        if (currentFilter === 'free' && !isFree) continue;
+        if (currentFilter === 'paid' && isFree) continue;
+
+        const card = document.createElement('button');
+        card.onclick = () => handleSetClick(i);
+
+        if (isFree) {
+          card.className = 'group rounded-2xl bg-gradient-to-b from-[#1c1259] to-[#0e0836] border-2 border-emerald-400/70 p-3.5 text-left hover:scale-[1.03] transition flex flex-col justify-between min-h-[108px]';
+          card.innerHTML = `
+            <div class="flex items-center justify-between w-full">
+              <span class="text-xs font-black text-amber-300">Set #${i}</span>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-500 text-slate-950 text-[10px] font-black">FREE</span>
+            </div>
+            <div class="my-1">
+              <div class="text-sm font-extrabold text-white">16 Questions</div>
+              <div class="text-[10px] text-emerald-200/80">₹1,000 → ₹7 Cr</div>
+            </div>
+            <div class="text-[11px] font-bold text-emerald-300">▶️ Play</div>
+          `;
+        } else if (isUnlocked) {
+          card.className = 'group rounded-2xl bg-gradient-to-b from-[#23156e] to-[#10093d] border-2 border-amber-400 p-3.5 text-left hover:scale-[1.03] transition flex flex-col justify-between min-h-[108px]';
+          card.innerHTML = `
+            <div class="flex items-center justify-between w-full">
+              <span class="text-xs font-black text-amber-300">Set #${i}</span>
+              <span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black">UNLOCKED</span>
+            </div>
+            <div class="my-1">
+              <div class="text-sm font-extrabold text-white">16 Questions</div>
+              <div class="text-[10px] text-amber-200/80">₹1,000 → ₹7 Cr</div>
+            </div>
+            <div class="text-[11px] font-bold text-amber-300">▶️ Play</div>
+          `;
+        } else {
+          card.className = 'group rounded-2xl bg-[#0c072b]/90 border border-amber-500/35 p-3.5 text-left hover:border-amber-400 transition flex flex-col justify-between min-h-[108px]';
+          card.innerHTML = `
+            <div class="flex items-center justify-between w-full">
+              <span class="text-xs font-bold text-indigo-200">Set #${i}</span>
+              <span class="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-300 text-[10px] font-extrabold">₹1 PAID</span>
+            </div>
+            <div class="my-1 flex items-center gap-1.5 text-amber-200/90">
+              <span class="text-base">🔒</span>
+              <span class="text-xs font-bold">16 Questions</span>
+            </div>
+            <div class="text-[11px] font-bold text-amber-400">Unlock ₹1 →</div>
+          `;
+        }
+        grid.appendChild(card);
+      }
+    }
+
+    function handleSetClick(setNum) {
+      if (setNum <= 5 || unlockedSets.includes(setNum)) {
+        startSet(setNum);
+      } else {
+        pendingUnlockSet = setNum;
+        document.getElementById('pay-modal-title').textContent = `Unlock Set #${setNum} — ₹1`;
+        document.getElementById('display-upi-id').textContent = creatorUpi;
+        openModal('pay-modal');
+      }
+    }
+
+    function confirmUnlockPaidSet() {
+      if (pendingUnlockSet && !unlockedSets.includes(pendingUnlockSet)) {
+        unlockedSets.push(pendingUnlockSet);
+        localStorage.setItem(KEY_UNLOCKED, JSON.stringify(unlockedSets));
+      }
+      SFX.correct();
+      closeModal('pay-modal');
+      renderSetsGrid();
+      if (pendingUnlockSet) {
+        const s = pendingUnlockSet;
+        pendingUnlockSet = null;
+        startSet(s);
+      }
+    }
+
+    /* ==========================================================================
+       7. GAMEPLAY ENGINE:
+          - 60s timer above 10 questions (Q11-Q14)
+          - 2 minutes (120s) timer for ₹1 Crore (Q15) & ₹7 Crore (Q16)
+          - No lifelines on ₹1 Crore (Q15) & ₹7 Crore (Q16)
+          - 2X prize if answered before options are shown
+          - 3 mistakes rule: 1st safe, 2nd deducts 30% of banked amount, 3rd Out
+       ========================================================================== */
+    let activeSet = 1;
+    let activeQuestions = [];
+    let qIndex = 0;
+    let bankedAmount = 0;
+    let mistakesCount = 0;
+    let deduction30Applied = false;
+    let bonus2XCount = 0;
+    let optionsRevealed = false;
+    let selectedOpt = null;
+    let answerLocked = false;
+    let timerId = null;
+    let timeLeft = 45;
+    let lifelinesUsed = { '5050': false, poll: false, hint: false };
+
+    function startSet(setNum) {
+      activeSet = setNum;
+      activeQuestions = getQuestionsForSet(setNum);
+      qIndex = 0;
+      bankedAmount = 0;
+      mistakesCount = 0;
+      deduction30Applied = false;
+      bonus2XCount = 0;
+      lifelinesUsed = { '5050': false, poll: false, hint: false };
+
+      // Increment actual player start count
+      globalPlayers += 1;
+      localStorage.setItem(KEY_PLAYERS, String(globalPlayers));
+      updateCountersUI();
+
+      SFX.lifeline();
+      document.getElementById('lobby-view').classList.add('hidden');
+      document.getElementById('game-view').classList.remove('hidden');
+
+      updateMistakesUI();
+      updateBankedUI();
+      renderPrizeLadder();
+      renderCurrentQuestion(true);
+    }
+
+    function updateMistakesUI() {
+      document.getElementById('mistakes-badge').textContent = `Mistakes / चुका: ${mistakesCount} / 3`;
+    }
+
+    function updateBankedUI() {
+      document.getElementById('banked-amount-label').textContent = formatINR(bankedAmount);
+    }
+
+    function renderPrizeLadder() {
+      const list = document.getElementById('prize-ladder-list');
+      list.innerHTML = '';
+      for (let i = PRIZES.length - 1; i >= 0; i--) {
+        const p = PRIZES[i];
+        const li = document.createElement('li');
+        let cls = 'flex items-center justify-between px-3 py-1.5 rounded-lg transition ';
+        if (i === qIndex) {
+          cls += 'bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-black shadow-md scale-[1.02]';
+        } else if (i < qIndex) {
+          cls += 'bg-emerald-500/15 text-emerald-300';
+        } else if (p.safe) {
+          cls += 'bg-indigo-900/50 text-amber-300 border border-amber-400/30';
+        } else {
+          cls += 'text-indigo-200/80';
+        }
+        li.className = cls;
+        li.innerHTML = `<span class="w-7">${p.level}</span><span class="flex-1 text-right">${p.label} ${p.safe ? '★' : ''}</span>`;
+        list.appendChild(li);
+      }
+    }
+
+    function renderCurrentQuestion(shouldSpeak = true) {
+      const qObj = activeQuestions[qIndex];
+      selectedOpt = null;
+      answerLocked = false;
+      optionsRevealed = false;
+
+      document.getElementById('active-set-badge').textContent = `Set #${activeSet} • Q ${qIndex + 1}/16`;
+      document.getElementById('current-prize-label').textContent = PRIZES[qIndex].label;
+      document.getElementById('double-badge').classList.add('hidden');
+
+      const qText = qObj.q[currentLang] || qObj.q.en;
+      document.getElementById('question-text').textContent = qText;
+
+      document.getElementById('pre-option-panel').classList.remove('hidden');
+      document.getElementById('pre-option-input').value = '';
+      document.getElementById('pre-option-feedback').classList.add('hidden');
+      document.getElementById('options-grid').classList.add('hidden');
+      document.getElementById('options-grid').classList.remove('grid');
+      document.getElementById('lock-btn').classList.add('hidden');
+      document.getElementById('lock-btn').disabled = true;
+      document.getElementById('next-btn').classList.add('hidden');
+      document.getElementById('explanation-box').classList.add('hidden');
+
+      // Disable lifelines on Q15 (₹1 Crore) and Q16 (₹7 Crore)
+      const isTopTwo = (qIndex >= 14);
+      document.getElementById('no-lifeline-banner').classList.toggle('hidden', !isTopTwo);
+      ['5050', 'poll', 'hint'].forEach(ll => {
+        document.getElementById('ll-' + ll).disabled = isTopTwo || lifelinesUsed[ll];
+      });
+
+      const optsArr = qObj.opts[currentLang] || qObj.opts.en;
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById('opt-btn-' + i);
+        btn.className = 'kbc-box px-7 py-3.5 sm:py-4 text-left flex items-center gap-3';
+        btn.disabled = false;
+        document.getElementById('opt-text-' + i).textContent = optsArr[i];
+      }
+
+      if (shouldSpeak) {
+        speakCurrentQuestionAndPrize();
+      }
+      startQuestionTimer();
+    }
+
+    function speakCurrentQuestionAndPrize() {
+      const qObj = activeQuestions[qIndex];
+      const qText = qObj.q[currentLang] || qObj.q.en;
+      const prizeLabel = PRIZES[qIndex].label;
+      if (currentLang === 'en') {
+        speakHost(`Question ${qIndex + 1} for ${prizeLabel}. ${qText}`);
+      } else if (currentLang === 'hi') {
+        speakHost(`यह प्रश्न ${prizeLabel} के लिए है। ${qText}`);
+      } else {
+        speakHost(`हा प्रश्न ${prizeLabel} साठी आहे. ${qText}`);
+      }
+    }
+
+    function startQuestionTimer() {
+      clearInterval(timerId);
+      const disp = document.getElementById('timer-display');
+      const ring = document.getElementById('timer-ring');
+
+      // Q15 (₹1 Cr) and Q16 (₹7 Cr): 2 minutes (120 seconds)
+      // Above 10 questions (Q11-Q14): 60 seconds
+      // Earlier questions: 45 seconds
+      if (qIndex >= 14) {
+        timeLeft = 120;
+      } else if (qIndex >= 10) {
+        timeLeft = 60;
+      } else {
+        timeLeft = 45;
+      }
+
+      disp.textContent = timeLeft;
+      ring.className = 'w-16 h-16 rounded-full border-4 border-amber-400 bg-[#090624] flex flex-col items-center justify-center shadow-lg';
+
+      timerId = setInterval(() => {
+        if (answerLocked) {
+          clearInterval(timerId);
+          return;
+        }
+        timeLeft--;
+        disp.textContent = timeLeft;
+        if (timeLeft <= 10 && timeLeft > 0) {
+          ring.classList.replace('border-amber-400', 'border-rose-500');
+          SFX.tick();
+        }
+        if (timeLeft <= 0) {
+          clearInterval(timerId);
+          registerMistake(true);
+        }
+      }, 1000);
+    }
+
+    function revealOptionsNow() {
+      if (optionsRevealed || answerLocked) return;
+      optionsRevealed = true;
+      document.getElementById('pre-option-panel').classList.add('hidden');
+      document.getElementById('options-grid').classList.remove('hidden');
+      document.getElementById('options-grid').classList.add('grid');
+      document.getElementById('lock-btn').classList.remove('hidden');
+      SFX.tick();
+    }
+
+    function submitPreOptionAnswer() {
+      if (optionsRevealed || answerLocked) return;
+      const raw = document.getElementById('pre-option-input').value.trim().toLowerCase();
+      const fb = document.getElementById('pre-option-feedback');
+
+      if (!raw) {
+        fb.textContent = 'Please type your answer first / कृपया आधी उत्तर टाइप करा.';
+        fb.classList.remove('hidden');
+        return;
+      }
+
+      const qObj = activeQuestions[qIndex];
+      const candidates = [
+        qObj.opts.en[qObj.ans].toLowerCase(),
+        qObj.opts.hi[qObj.ans].toLowerCase(),
+        qObj.opts.mr[qObj.ans].toLowerCase()
+      ];
+
+      const isMatch = candidates.some(c => c.includes(raw) || (raw.length >= 3 && raw.includes(c)));
+
+      if (isMatch) {
+        answerLocked = true;
+        clearInterval(timerId);
+        bonus2XCount += 1;
+
+        const doubleVal = PRIZES[qIndex].value * 2;
+        bankedAmount += doubleVal;
+        updateBankedUI();
+        document.getElementById('double-badge').classList.remove('hidden');
+        SFX.bonus2x();
+
+        revealOptionsNow();
+        document.getElementById('opt-btn-' + qObj.ans).classList.add('correct');
+        for (let i = 0; i < 4; i++) document.getElementById('opt-btn-' + i).disabled = true;
+        document.getElementById('lock-btn').classList.add('hidden');
+
+        const expText = (qObj.exp && (qObj.exp[currentLang] || qObj.exp.en)) || '';
+        document.getElementById('explanation-text').textContent = `⚡ 2X DOUBLE BONUS! Awarded ${formatINR(doubleVal)}. ${expText}`;
+        document.getElementById('explanation-box').classList.remove('hidden');
+
+        if (qIndex === 15) {
+          setTimeout(() => finishGame('👑 ₹7 Crore Champion!'), 1500);
+        } else {
+          document.getElementById('next-btn').classList.remove('hidden');
+        }
+      } else {
+        fb.textContent = 'Pre-option answer did not match — options are now shown.';
+        fb.classList.remove('hidden');
+        revealOptionsNow();
+        SFX.tick();
+      }
+    }
+
+    function selectOption(idx) {
+      if (answerLocked) return;
+      selectedOpt = idx;
+      for (let i = 0; i < 4; i++) {
+        document.getElementById('opt-btn-' + i).classList.remove('locked');
+      }
+      document.getElementById('opt-btn-' + idx).classList.add('locked');
+      document.getElementById('lock-btn').disabled = false;
+      SFX.tick();
+    }
+
+    function lockAnswer() {
+      if (selectedOpt === null || answerLocked) return;
+      answerLocked = true;
+      clearInterval(timerId);
+      SFX.lock();
+      document.getElementById('lock-btn').disabled = true;
+      for (let i = 0; i < 4; i++) document.getElementById('opt-btn-' + i).disabled = true;
+
+      setTimeout(() => {
+        const qObj = activeQuestions[qIndex];
+        const correctIdx = qObj.ans;
+        const expText = (qObj.exp && (qObj.exp[currentLang] || qObj.exp.en)) || '';
+
+        if (selectedOpt === correctIdx) {
+          document.getElementById('opt-btn-' + selectedOpt).classList.remove('locked');
+          document.getElementById('opt-btn-' + correctIdx).classList.add('correct');
+          bankedAmount += PRIZES[qIndex].value;
+          updateBankedUI();
+          SFX.correct();
+          document.getElementById('lock-btn').classList.add('hidden');
+
+          if (expText) {
+            document.getElementById('explanation-text').textContent = expText;
+            document.getElementById('explanation-box').classList.remove('hidden');
+          }
+
+          if (qIndex === 15) {
+            setTimeout(() => finishGame('👑 ₹7 Crore Champion!'), 1500);
+          } else {
+            document.getElementById('next-btn').classList.remove('hidden');
+          }
+        } else {
+          document.getElementById('opt-btn-' + selectedOpt).classList.remove('locked');
+          document.getElementById('opt-btn-' + selectedOpt).classList.add('wrong');
+          document.getElementById('opt-btn-' + correctIdx).classList.add('correct');
+          registerMistake(false, expText);
+        }
+      }, 900);
+    }
+
+    function registerMistake(isTimeout, expText = '') {
+      mistakesCount += 1;
+      updateMistakesUI();
+      document.getElementById('lock-btn').classList.add('hidden');
+
+      if (mistakesCount === 1) {
+        SFX.wrong();
+        document.getElementById('explanation-text').textContent =
+          `अरे चुकलं! (Mistake 1/3) — Game continues with no deduction. ${expText}`;
+        document.getElementById('explanation-box').classList.remove('hidden');
+        if (qIndex === 15) {
+          setTimeout(() => finishGame('Round Complete'), 1500);
+        } else {
+          document.getElementById('next-btn').classList.remove('hidden');
+        }
+      } else if (mistakesCount === 2) {
+        const cut = bankedAmount * 0.30;
+        bankedAmount = Math.max(0, bankedAmount - cut);
+        deduction30Applied = true;
+        updateBankedUI();
+        SFX.deduction30();
+        document.getElementById('explanation-text').textContent =
+          `अरे चुकलं! (Mistake 2/3) — 30% (${formatINR(cut)}) deducted from banked amount, game continues! ${expText}`;
+        document.getElementById('explanation-box').classList.remove('hidden');
+        if (qIndex === 15) {
+          setTimeout(() => finishGame('Round Complete'), 1500);
+        } else {
+          document.getElementById('next-btn').classList.remove('hidden');
+        }
+      } else {
+        SFX.wrong();
+        document.getElementById('explanation-text').textContent =
+          `अरे चुकलं! (Mistake 3/3) — You are Out! ${expText}`;
+        document.getElementById('explanation-box').classList.remove('hidden');
+        setTimeout(() => finishGame(isTimeout ? '⏰ Time Up — Out' : '❌ 3 Mistakes — Out'), 1600);
+      }
+    }
+
+    function nextQuestion() {
+      qIndex += 1;
+      renderPrizeLadder();
+      renderCurrentQuestion(true);
+    }
+
+    function quitWithMoney() {
+      clearInterval(timerId);
+      finishGame('💰 Quit With Banked Amount');
+    }
+
+    function finishGame(headline) {
+      clearInterval(timerId);
+      document.getElementById('result-title').textContent = headline;
+      document.getElementById('result-subtitle').textContent = `Set #${activeSet} • Create by- Shivaji Deshmukh`;
+      document.getElementById('result-prize').textContent = formatINR(bankedAmount);
+      document.getElementById('score-mistakes').textContent = `${mistakesCount} / 3`;
+      document.getElementById('score-deduction').textContent = deduction30Applied ? 'Yes (30%)' : 'No';
+      document.getElementById('score-2x-count').textContent = String(bonus2XCount);
+      openModal('result-modal');
+    }
+
+    function replayCurrentSet() {
+      closeModal('result-modal');
+      startSet(activeSet);
+    }
+
+    function closeResultAndHome() {
+      closeModal('result-modal');
+      goHome();
+    }
+
+    function goHome() {
+      clearInterval(timerId);
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      document.getElementById('game-view').classList.add('hidden');
+      document.getElementById('lobby-view').classList.remove('hidden');
+      renderSetsGrid();
+    }
+
+    /* ==========================================================================
+       8. THREE LIFELINES (NOT ALLOWED ON Q15 ₹1 CRORE & Q16 ₹7 CRORE)
+       ========================================================================== */
+    function useLifeline(type) {
+      if (qIndex >= 14 || answerLocked || lifelinesUsed[type]) return;
+      lifelinesUsed[type] = true;
+      document.getElementById('ll-' + type).disabled = true;
+      SFX.lifeline();
+
+      if (!optionsRevealed) revealOptionsNow();
+
+      const qObj = activeQuestions[qIndex];
+      const correctIdx = qObj.ans;
+
+      if (type === '5050') {
+        const wrong = [0, 1, 2, 3].filter(i => i !== correctIdx).sort(() => Math.random() - 0.5);
+        wrong.slice(0, 2).forEach(idx => {
+          const btn = document.getElementById('opt-btn-' + idx);
+          btn.classList.add('eliminated');
+          btn.disabled = true;
+          if (selectedOpt === idx) {
+            selectedOpt = null;
+            btn.classList.remove('locked');
+            document.getElementById('lock-btn').disabled = true;
+          }
+        });
+      } else if (type === 'poll') {
+        const cPct = Math.floor(Math.random() * 20) + 58;
+        let rem = 100 - cPct;
+        const pcts = [0, 0, 0, 0];
+        pcts[correctIdx] = cPct;
+        const others = [0, 1, 2, 3].filter(i => i !== correctIdx);
+        pcts[others[0]] = Math.floor(rem * 0.55);
+        pcts[others[1]] = Math.floor(rem * 0.30);
+        pcts[others[2]] = rem - pcts[others[0]] - pcts[others[1]];
+
+        for (let i = 0; i < 4; i++) {
+          document.getElementById('poll-pct-' + i).textContent = pcts[i] + '%';
+          document.getElementById('poll-bar-' + i).style.height = Math.max(8, pcts[i]) + '%';
+        }
+        openModal('poll-modal');
+      } else if (type === 'hint') {
+        const clue = (qObj.hint && (qObj.hint[currentLang] || qObj.hint.en)) || 'Think carefully about the historical or constitutional context.';
+        document.getElementById('hint-modal-text').textContent = clue;
+        openModal('hint-modal');
+      }
+    }
+
+    /* ==========================================================================
+       9. COMMENTS SECTION
+       ========================================================================== */
+    function renderComments() {
+      const list = document.getElementById('comments-list');
+      list.innerHTML = '';
+      document.getElementById('comments-count-badge').textContent = `${commentsData.length} Comments`;
+
+      commentsData.forEach(c => {
+        const div = document.createElement('div');
+        div.className = 'p-3 rounded-2xl bg-[#090624]/90 border border-indigo-500/30 text-xs sm:text-sm';
+        div.innerHTML = `<div class="font-extrabold text-amber-300">${escapeHtml(c.name)}</div><p class="text-indigo-100 mt-0.5">${escapeHtml(c.text)}</p>`;
+        list.appendChild(div);
+      });
+    }
+
+    function addComment() {
+      const nameInput = document.getElementById('comment-name');
+      const textInput = document.getElementById('comment-text');
+      const name = nameInput.value.trim() || 'Guest Player';
+      const text = textInput.value.trim();
+      if (!text) return;
+
+      commentsData.unshift({ name, text });
+      localStorage.setItem(KEY_COMMENTS, JSON.stringify(commentsData));
+      nameInput.value = '';
+      textInput.value = '';
+      renderComments();
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    /* ==========================================================================
+       10. ADMIN, UPI & MODALS
+       ========================================================================== */
+    function saveUpiId() {
+      const val = document.getElementById('admin-upi-input').value.trim();
+      if (!val) return;
+      creatorUpi = val;
+      localStorage.setItem(KEY_UPI, creatorUpi);
+      const msg = document.getElementById('upi-save-msg');
+      msg.textContent = `✅ UPI ID saved: ${creatorUpi}`;
+      msg.classList.remove('hidden');
+    }
+
+    function unlockAllSetsAdmin() {
+      unlockedSets = Array.from({ length: 62 }, (_, i) => i + 1);
+      localStorage.setItem(KEY_UNLOCKED, JSON.stringify(unlockedSets));
+      renderSetsGrid();
+      closeModal('admin-modal');
+    }
+
+    function resetAllLocksAdmin() {
+      unlockedSets = [1, 2, 3, 4, 5];
+      localStorage.setItem(KEY_UNLOCKED, JSON.stringify(unlockedSets));
+      renderSetsGrid();
+      closeModal('admin-modal');
+    }
+
+    function saveCustomQuestion() {
+      const setNum = parseInt(document.getElementById('adm-set-num').value, 10);
+      const ans = parseInt(document.getElementById('adm-correct').value, 10);
+      const qEn = document.getElementById('adm-q-en').value.trim();
+      const qHi = document.getElementById('adm-q-hi').value.trim() || qEn;
+      const qMr = document.getElementById('adm-q-mr').value.trim() || qEn;
+      const o0 = document.getElementById('adm-opt-0').value.trim();
+      const o1 = document.getElementById('adm-opt-1').value.trim();
+      const o2 = document.getElementById('adm-opt-2').value.trim();
+      const o3 = document.getElementById('adm-opt-3').value.trim();
+      const hint = document.getElementById('adm-hint').value.trim();
+
+      if (!qEn || !o0 || !o1 || !o2 || !o3 || setNum < 1 || setNum > 62) return;
+
+      if (!customSets[setNum]) customSets[setNum] = [];
+      customSets[setNum].push({
+        q: { en: qEn, hi: qHi, mr: qMr },
+        opts: { en: [o0, o1, o2, o3], hi: [o0, o1, o2, o3], mr: [o0, o1, o2, o3] },
+        ans,
+        hint: { en: hint || 'Clue available.', hi: hint, mr: hint },
+        exp: { en: '', hi: '', mr: '' }
+      });
+      localStorage.setItem(KEY_CUSTOM, JSON.stringify(customSets));
+
+      ['adm-q-en', 'adm-q-hi', 'adm-q-mr', 'adm-opt-0', 'adm-opt-1', 'adm-opt-2', 'adm-opt-3', 'adm-hint'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+
+      const fb = document.getElementById('adm-feedback');
+      fb.textContent = `✅ Added question to Set #${setNum}`;
+      fb.className = 'text-xs text-emerald-400 font-semibold';
+      fb.classList.remove('hidden');
+    }
+
+    function openModal(id) {
+      if (id === 'admin-modal') {
+        document.getElementById('admin-upi-input').value = creatorUpi;
+      }
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      // Count every page load/view (including partial visitors or those who just browse)
+      globalViews += 1;
+      localStorage.setItem(KEY_VIEWS, String(globalViews));
+
+      updateCountersUI();
+      renderComments();
+      setLanguage('en');
+    });
+  </script>
+</body>
+</html>
